@@ -85,7 +85,7 @@ hooks = {
     "agy-quota-schedule": {
         "enabled": True,
         "PreInvocation": [{"type": "command", "command": f"{py_arg} scripts/quota_gate.py pre-invocation", "timeout": 5}],
-        "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": f"{py_arg} scripts/quota_gate.py pre-tool-use", "timeout": 5}]}],
+        "PreToolUse": [{"matcher": "schedule|run_command|edit_file|write_file|invoke_subagent|run_workflow|mcp_.*apply_edits|mcp_.*run_checks", "hooks": [{"type": "command", "command": f"{py_arg} scripts/quota_gate.py pre-tool-use", "timeout": 5}]}],
         "PostToolUse": [{"matcher": "schedule", "hooks": [{"type": "command", "command": f"{py_arg} scripts/quota_gate.py post-tool-use", "timeout": 5}]}],
         "Stop": [{"type": "command", "command": f"{py_arg} scripts/quota_gate.py stop", "timeout": 5}],
     }
@@ -118,4 +118,4 @@ else:
 PYEOF
 
 echo ""
-echo "安装完成！重启 agy 后运行 /plugin 与 /hooks 即可确认 agy-quota-schedule 已生效。"
+echo "安装完成！重启 Antigravity Desktop / agy CLI 后即可生效（Desktop 自动启用 429 冷却守卫，CLI 额外启用 statusLine 主动监测）。"

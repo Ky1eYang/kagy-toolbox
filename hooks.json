@@ -10,7 +10,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "*",
+        "matcher": "schedule|run_command|edit_file|write_file|invoke_subagent|run_workflow|mcp_.*apply_edits|mcp_.*run_checks",
         "hooks": [
           {
             "type": "command",

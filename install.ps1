@@ -126,7 +126,7 @@ $HooksObj = @{
         )
         PreToolUse = @(
             @{
-                matcher = "*"
+                matcher = "schedule|run_command|edit_file|write_file|invoke_subagent|run_workflow|mcp_.*apply_edits|mcp_.*run_checks"
                 hooks   = @(
                     @{ type = "command"; command = "$PyCmd scripts/quota_gate.py pre-tool-use"; timeout = 5 }
                 )
@@ -189,4 +189,4 @@ if ($HasCustomStatusLine) {
 }
 
 Write-Host ""
-Write-Host "安装完成！重启 agy 后运行 /plugin 与 /hooks 即可确认 agy-quota-schedule 已生效。" -ForegroundColor Green
+Write-Host "安装完成！重启 Antigravity Desktop / agy CLI 后即可生效（Desktop 自动启用 429 冷却守卫，CLI 额外启用 statusLine 主动监测）。" -ForegroundColor Green

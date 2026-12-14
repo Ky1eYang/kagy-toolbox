@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agy-quota-schedule",
   "displayName": "Quota Gate & Auto-Schedule",
-  "version": "1.0.0",
-  "description": "Automatically summarizes progress and schedules a non-blocking wake-up timer when the Antigravity 5-hour quota drops below threshold.",
+  "version": "1.1.0",
+  "description": "Automatically summarizes progress and schedules a non-blocking wake-up timer when Antigravity 5h quota drops low (CLI) or Desktop 2.0 hits 429 / RESOURCE_EXHAUSTED.",
   "repository": "https://github.com/Ky1eYang/agy-quota-schedule",
   "suggestedPrompts": [
     "/quota-status 检查当前 5 小时配额缓存与守卫状态"
