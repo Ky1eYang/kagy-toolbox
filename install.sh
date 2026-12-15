@@ -49,8 +49,13 @@ echo "[1/4] 检测到 Python 3: $PY_BIN"
 mkdir -p "$PLUGIN_DIR" "$HOME/.gemini/antigravity-cli"
 
 SCRIPT_DIR=""
-if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$(dirname "${BASH_SOURCE[0]}")/plugin.json" ]; then
-  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -n "${BASH_SOURCE[0]:-}" ]; then
+  BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  if [ -f "$BASE_DIR/src/kagy_toolbox/plugins/agy-quota-schedule/plugin.json" ]; then
+    SCRIPT_DIR="$BASE_DIR/src/kagy_toolbox/plugins/agy-quota-schedule"
+  elif [ -f "$BASE_DIR/plugin.json" ]; then
+    SCRIPT_DIR="$BASE_DIR"
+  fi
 fi
 
 if [ -n "$SCRIPT_DIR" ]; then
@@ -65,8 +70,12 @@ else
   TAR_URL="https://github.com/$REPO/archive/refs/heads/$BRANCH.tar.gz"
   curl -fsSL "$TAR_URL" | tar -xz -C "$TMP_DIR"
   EXTRACTED="$(find "$TMP_DIR" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+  SOURCE_ROOT="$EXTRACTED"
+  if [ -f "$EXTRACTED/src/kagy_toolbox/plugins/agy-quota-schedule/plugin.json" ]; then
+    SOURCE_ROOT="$EXTRACTED/src/kagy_toolbox/plugins/agy-quota-schedule"
+  fi
   for item in plugin.json hooks.json README.md scripts skills; do
-    [ -e "$EXTRACTED/$item" ] && cp -R "$EXTRACTED/$item" "$PLUGIN_DIR/"
+    [ -e "$SOURCE_ROOT/$item" ] && cp -R "$SOURCE_ROOT/$item" "$PLUGIN_DIR/"
   done
 fi
 

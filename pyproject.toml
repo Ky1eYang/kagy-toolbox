@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kagy-toolbox"
+version = "2.0.0"
+description = "Interactive Antigravity toolbox for Desktop 2.0 & CLI: quota-schedule plugin manager, skill discovery, and one-click account switcher."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "questionary>=2.1.0",
+    "rich>=13.9.0",
+]
+
+[project.scripts]
+kagy-toolbox = "kagy_toolbox.cli:main"
+kagy = "kagy_toolbox.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kagy_toolbox"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

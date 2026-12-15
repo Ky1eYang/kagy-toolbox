@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     One-line installer for agy-quota-schedule Antigravity Plugin on Windows.
@@ -79,8 +79,15 @@ if ($Uninstall) {
 $PyCmd = Resolve-PythonCommand
 Write-Host "[1/4] 检测到 Python 3 命令: $PyCmd" -ForegroundColor Cyan
 
-# Check if running from a local git clone or remotely via `irm ... | iex`
-$LocalRoot = if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "plugin.json"))) { $PSScriptRoot } else { $null }
+$LocalRoot = $null
+if ($PSScriptRoot) {
+    $bundledLocal = Join-Path $PSScriptRoot "src\kagy_toolbox\plugins\agy-quota-schedule"
+    if (Test-Path (Join-Path $bundledLocal "plugin.json")) {
+        $LocalRoot = $bundledLocal
+    } elseif (Test-Path (Join-Path $PSScriptRoot "plugin.json")) {
+        $LocalRoot = $PSScriptRoot
+    }
+}
 
 New-Item -ItemType Directory -Path $PluginDir -Force | Out-Null
 
@@ -101,8 +108,12 @@ if ($LocalRoot) {
         Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip -UseBasicParsing
         Expand-Archive -Path $TmpZip -DestinationPath $TmpDir -Force
         $Extracted = Get-ChildItem -Path $TmpDir -Directory | Select-Object -First 1
+        $SourceRoot = Join-Path $Extracted.FullName "src\kagy_toolbox\plugins\agy-quota-schedule"
+        if (-not (Test-Path (Join-Path $SourceRoot "plugin.json"))) {
+            $SourceRoot = $Extracted.FullName
+        }
         foreach ($item in @("plugin.json", "hooks.json", "README.md", "scripts", "skills")) {
-            $src = Join-Path $Extracted.FullName $item
+            $src = Join-Path $SourceRoot $item
             if (Test-Path $src) {
                 Copy-Item -Path $src -Destination $PluginDir -Recurse -Force
             }
